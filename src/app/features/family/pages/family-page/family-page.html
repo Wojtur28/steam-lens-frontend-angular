@@ -1,0 +1,57 @@
+<div class="family-page">
+  <div class="page-header">
+    <h1>Family</h1>
+    <p class="page-description">Your Steam Family sharing group</p>
+  </div>
+
+  @if (loading() && !family()) {
+    <app-loading-spinner message="Loading family..." />
+  } @else if (error() && !family()) {
+    <div class="error-container">
+      <p class="error-message">{{ error() }}</p>
+      <button class="retry-btn" (click)="retry()">Try Again</button>
+    </div>
+  } @else if (family()) {
+    <div class="family-content">
+      <section class="family-info">
+        <h2 class="family-name">{{ family()!.name }}</h2>
+        <div class="family-meta">
+          <span class="meta-item">{{ family()!.members.length }} members</span>
+          <span class="meta-item">{{ family()!.freeSpots }} free spots</span>
+          @if (family()!.country) {
+            <span class="meta-item">{{ family()!.country }}</span>
+          }
+        </div>
+      </section>
+
+      <app-family-members [members]="family()!.members" />
+
+      <section class="shared-library-section">
+        <div class="section-header">
+          <h2>Shared Library</h2>
+          @if (!sharedLibrary() && !isPolling()) {
+            <button class="load-btn" (click)="loadSharedLibrary()">
+              Load Shared Library
+            </button>
+          }
+        </div>
+
+        @if (isPolling()) {
+          <div class="polling-status">
+            <app-loading-spinner [message]="'Processing... Status: ' + asyncStatus()" />
+          </div>
+        } @else if (sharedLibrary()) {
+          <app-shared-library
+            [library]="sharedLibrary()!"
+            (pageChange)="onSharedLibraryPageChange($event)"
+          />
+        } @else if (error()) {
+          <div class="error-container small">
+            <p class="error-message">{{ error() }}</p>
+            <button class="retry-btn" (click)="loadSharedLibrary()">Try Again</button>
+          </div>
+        }
+      </section>
+    </div>
+  }
+</div>

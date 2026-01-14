@@ -1,0 +1,77 @@
+<div class="shared-library">
+  <div class="stats-row">
+    <app-stat-card
+      label="Total Games"
+      [value]="library().totalGames"
+    />
+    <app-stat-card
+      label="Total Value"
+      [value]="formatCurrency(library().totalValue)"
+    />
+  </div>
+
+  @if (library().owners.length > 0) {
+    <section class="owners-section">
+      <h3 class="subsection-title">Owners Contribution</h3>
+      <div class="owners-list">
+        @for (owner of library().owners; track owner.steamId) {
+          <article class="owner-card">
+            <div class="owner-avatar">
+              @if (owner.avatarUrl) {
+                <img [src]="owner.avatarUrl" [alt]="owner.name" class="avatar-image" />
+              } @else {
+                <div class="avatar-placeholder">{{ owner.name.charAt(0) }}</div>
+              }
+            </div>
+            <div class="owner-info">
+              <span class="owner-name">{{ owner.name }}</span>
+              <span class="owner-stats">
+                {{ owner.gameCount }} games &middot; {{ formatCurrency(owner.totalValue) }}
+              </span>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (library().games.data.length > 0) {
+    <section class="games-section">
+      <h3 class="subsection-title">Shared Games</h3>
+      <div class="games-list">
+        @for (game of library().games.data; track game.appId) {
+          <article class="game-item">
+            @if (game.headerImage) {
+              <img [src]="game.headerImage" [alt]="game.name" class="game-image" />
+            } @else {
+              <div class="game-image-placeholder"></div>
+            }
+            <div class="game-info">
+              <span class="game-name">{{ game.name }}</span>
+              <span class="game-price">{{ formatCurrency(game.price) }}</span>
+            </div>
+            <div class="game-owners">
+              @for (owner of getGameOwners(game.ownerSteamIds); track owner.steamId) {
+                <div class="game-owner-avatar" [title]="owner.name">
+                  @if (owner.avatarUrl) {
+                    <img [src]="owner.avatarUrl" [alt]="owner.name" />
+                  } @else {
+                    <span class="owner-initial">{{ owner.name.charAt(0) }}</span>
+                  }
+                </div>
+              }
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+        <app-pagination
+          [currentPage]="currentPage()"
+          [totalPages]="totalPages()"
+          (pageChange)="onPageChange($event)"
+        />
+      }
+    </section>
+  }
+</div>

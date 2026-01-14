@@ -1,0 +1,24 @@
+<article class="game-card">
+  <div class="game-image-container">
+    <img
+      [src]="game().headerImageUrl"
+      [alt]="game().name"
+      class="game-image"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+  </div>
+  <div class="game-info">
+    <h3 class="game-name">{{ game().name }}</h3>
+    <div class="game-stats">
+      <span class="playtime">
+        {{ game().playtimeForever | playtime }}
+      </span>
+      @if (game().playtime2Weeks) {
+        <span class="recent-playtime">
+          {{ game().playtime2Weeks | playtime }} last 2 weeks
+        </span>
+      }
+    </div>
+  </div>
+</article>

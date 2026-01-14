@@ -1,0 +1,11 @@
+<nav class="nav-tabs">
+  @for (item of navItems; track item.path) {
+    <a
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      class="nav-tab"
+    >
+      {{ item.label }}
+    </a>
+  }
+</nav>

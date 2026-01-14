@@ -1,0 +1,11 @@
+@if (games().length === 0) {
+  <div class="empty-state">
+    <p>No games found in your library</p>
+  </div>
+} @else {
+  <div class="games-grid">
+    @for (game of games(); track game.appId) {
+      <app-game-card [game]="game" />
+    }
+  </div>
+}

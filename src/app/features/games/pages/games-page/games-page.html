@@ -1,0 +1,32 @@
+<div class="games-page">
+  <div class="page-header">
+    <div class="header-content">
+      <h1>Games</h1>
+      <p class="page-description">Your complete Steam library</p>
+    </div>
+    @if (totalItems() > 0) {
+      <span class="games-count">{{ totalItems() }} games</span>
+    }
+  </div>
+
+  @if (loading()) {
+    <app-loading-spinner message="Loading games..." />
+  } @else if (error()) {
+    <div class="error-container">
+      <p class="error-message">{{ error() }}</p>
+      <button class="retry-btn" (click)="retry()">Try Again</button>
+    </div>
+  } @else {
+    <app-games-grid [games]="games()" />
+
+    @if (totalPages() > 1) {
+      <div class="pagination-container">
+        <app-pagination
+          [currentPage]="currentPage()"
+          [totalPages]="totalPages()"
+          (pageChange)="onPageChange($event)"
+        />
+      </div>
+    }
+  }
+</div>

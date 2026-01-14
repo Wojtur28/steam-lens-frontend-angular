@@ -1,0 +1,20 @@
+<div class="overview-page">
+  <div class="page-header">
+    <h1>Overview</h1>
+    <p class="page-description">Your Steam gaming statistics at a glance</p>
+  </div>
+
+  @if (loading()) {
+    <app-loading-spinner message="Loading dashboard..." />
+  } @else if (error()) {
+    <div class="error-container">
+      <p class="error-message">{{ error() }}</p>
+      <button class="retry-btn" (click)="retry()">Try Again</button>
+    </div>
+  } @else if (dashboard()) {
+    <div class="dashboard-content">
+      <app-dashboard-stats [stats]="dashboard()!" />
+      <app-recent-games [games]="dashboard()!.recent_played_games" />
+    </div>
+  }
+</div>

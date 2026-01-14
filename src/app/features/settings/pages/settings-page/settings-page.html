@@ -1,0 +1,122 @@
+<div class="settings-page">
+  <div class="settings-header">
+    <h1>Settings</h1>
+    <p class="settings-description">
+      Configure your Steam credentials to access your data. These values are stored locally in your browser.
+    </p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="settings-form">
+    <div class="form-group">
+      <label for="steamId" class="form-label">Steam ID</label>
+      <input
+        id="steamId"
+        type="text"
+        formControlName="steamId"
+        class="form-input"
+        placeholder="76561198000000000"
+        [class.error]="getFieldError('steamId')"
+      />
+      @if (getFieldError('steamId')) {
+        <span class="form-error">{{ getFieldError('steamId') }}</span>
+      }
+      <span class="form-hint">Your 17-digit Steam ID (e.g., 76561198000000000)</span>
+    </div>
+
+    <div class="form-group">
+      <label for="accessToken" class="form-label">Access Token</label>
+      <div class="input-with-toggle">
+        <input
+          id="accessToken"
+          [type]="showAccessToken() ? 'text' : 'password'"
+          formControlName="accessToken"
+          class="form-input"
+          placeholder="Your Steam access token"
+          [class.error]="getFieldError('accessToken')"
+        />
+        <button
+          type="button"
+          class="toggle-visibility"
+          (click)="toggleAccessTokenVisibility()"
+          [attr.aria-label]="showAccessToken() ? 'Hide access token' : 'Show access token'"
+        >
+          @if (showAccessToken()) {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          }
+        </button>
+      </div>
+      @if (getFieldError('accessToken')) {
+        <span class="form-error">{{ getFieldError('accessToken') }}</span>
+      }
+      <span class="form-hint">
+        Get your access token from
+        <a href="https://store.steampowered.com/pointssummary/ajaxgetasyncconfig" target="_blank" rel="noopener">
+          Steam Points Summary
+        </a>
+        (look for "webapi_token" in the response)
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label for="apiKey" class="form-label">API Key</label>
+      <div class="input-with-toggle">
+        <input
+          id="apiKey"
+          [type]="showApiKey() ? 'text' : 'password'"
+          formControlName="apiKey"
+          class="form-input"
+          placeholder="Your Steam API key"
+          [class.error]="getFieldError('apiKey')"
+        />
+        <button
+          type="button"
+          class="toggle-visibility"
+          (click)="toggleApiKeyVisibility()"
+          [attr.aria-label]="showApiKey() ? 'Hide API key' : 'Show API key'"
+        >
+          @if (showApiKey()) {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          } @else {
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          }
+        </button>
+      </div>
+      @if (getFieldError('apiKey')) {
+        <span class="form-error">{{ getFieldError('apiKey') }}</span>
+      }
+      <span class="form-hint">
+        Get your API key from
+        <a href="https://steamcommunity.com/dev/apikey" target="_blank" rel="noopener">
+          Steam Developer Portal
+        </a>
+      </span>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" (click)="onClear()">
+        Clear
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="saved()">
+        @if (saved()) {
+          Saved!
+        } @else {
+          Save Settings
+        }
+      </button>
+    </div>
+  </form>
+</div>

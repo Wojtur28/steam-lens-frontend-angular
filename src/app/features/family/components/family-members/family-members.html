@@ -1,0 +1,31 @@
+<section class="family-members">
+  <h2 class="section-title">Members</h2>
+
+  <div class="members-grid">
+    @for (member of members(); track member.steamId) {
+      <article class="member-card">
+        <div class="member-avatar">
+          @if (member.player?.avatarMedium) {
+            <img
+              [src]="member.player!.avatarMedium"
+              [alt]="member.player!.personaName || member.steamId"
+              class="avatar-image"
+            />
+          } @else {
+            <div class="avatar-placeholder">
+              {{ (member.player?.personaName || member.steamId).charAt(0).toUpperCase() }}
+            </div>
+          }
+        </div>
+        <div class="member-info">
+          <h3 class="member-name">
+            {{ member.player?.personaName || member.steamId }}
+          </h3>
+          <span class="member-role" [class]="'role-' + member.role">
+            {{ getRoleLabel(member.role) }}
+          </span>
+        </div>
+      </article>
+    }
+  </div>
+</section>

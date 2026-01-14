@@ -1,0 +1,15 @@
+<section class="dashboard-stats">
+  <h2 class="section-title">Last 2 Weeks</h2>
+  <div class="stats-grid">
+    <app-stat-card
+      label="Total Playtime"
+      [value]="totalPlaytimeFormatted()"
+      subtitle="in the last 2 weeks"
+    />
+    <app-stat-card
+      label="Games Played"
+      [value]="stats().number_of_recent_played_games"
+      subtitle="unique games"
+    />
+  </div>
+</section>
